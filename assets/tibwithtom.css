@@ -1,0 +1,181 @@
+/* Thème « Tom tibétain » : reprend la charte de tibwithtom.com */
+:root {
+  --encre: #221e1a;
+  --encre-douce: #5d554b;
+  --filet: #e2d8c5;
+  --grenat: #7b2232;
+  --grenat-fonce: #651b29;
+  --indigo: #1a2341;
+  --indigo-clair: #c9cedd;
+  --lin: #f1ebdf;
+  --or: #d4aa45;
+  --turquoise: #1d6f68;
+  --papier: #fbf9f5;
+  --font-body: "Source Sans 3", "Noto Serif Tibetan", system-ui, sans-serif;
+  --font-heading: "EB Garamond", "Noto Serif Tibetan", Georgia, serif;
+  --font-tib: "Noto Serif Tibetan", serif;
+}
+
+html body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--encre);
+  background: var(--papier);
+  padding: 0;
+}
+
+/* ---------- Barre du site ---------- */
+html body header.ttb-bar {
+  display: block;
+  color: var(--encre);
+  background: var(--papier);
+  border-bottom: 1px solid var(--filet);
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.ttb-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ttb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--encre);
+}
+.ttb-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: var(--grenat);
+  color: var(--papier);
+  font-family: var(--font-tib);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ttb-logo-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+.ttb-nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.ttb-nav a {
+  color: var(--encre-douce);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ttb-nav a:hover { color: var(--grenat); }
+
+/* ---------- Pied de page ---------- */
+html body footer.ttb-footer {
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  background: var(--indigo);
+  color: var(--indigo-clair);
+  margin-top: 0;
+}
+.ttb-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 15px;
+}
+.ttb-footer .ttb-logo { color: var(--papier); }
+.ttb-footer a { color: var(--or); text-decoration: none; }
+.ttb-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .ttb-nav { display: none; }
+}
+
+/* ---------- Mantras tibétains animés : page d'accueil ---------- */
+/* Les animations 16:9 (un fichier par mantra) ne sont pas habillées. */
+
+:root { color-scheme: light; }
+html body {
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--font-body);
+  font-weight: 400;
+  padding-inline: 0;
+}
+html body .page { padding-block: 0 56px; padding-inline: 16px; }
+
+/* Bandeau indigo */
+html body .page > header {
+  background: var(--indigo);
+  text-align: left;
+  margin: 0 calc(50% - 50vw) 48px;
+  padding: 52px calc(50vw - 50% + 16px) 48px;
+}
+html body .titre-tib { color: var(--or); font-family: var(--font-tib); font-weight: 400; }
+html body .page > header h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--papier);
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: 0;
+}
+html body .chapeau { color: var(--indigo-clair); margin: 0; font-size: 17px; }
+
+/* Cartes */
+html body .carte a {
+  background: #fff;
+  border: 1px solid var(--filet);
+  border-radius: 4px;
+}
+html body .carte a:hover, html body .carte a:focus-visible { border-color: var(--grenat); }
+html body .carte a:focus-visible { outline-color: var(--grenat); }
+html body .vignette .lire {
+  background: rgba(26, 35, 65, .8);
+  border-color: rgba(212, 170, 69, .7);
+}
+html body .vignette .lire::before { border-left-color: var(--or); }
+
+/* Les syllabes gardent leurs couleurs : elles restent sur fond indigo */
+html body .corps .tib {
+  background: var(--indigo);
+  margin: -24px -20px 10px;
+  padding: 12px 20px;
+}
+html body .carte h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--encre);
+}
+html body .carte a:hover h2 { color: var(--grenat); }
+html body .desc { color: var(--encre-douce); }
+html body .meta { color: var(--grenat); font-weight: 600; letter-spacing: .06em; }
+
+html body footer#pied { color: var(--encre-douce); }
+
+/* Le bandeau pleine largeur ne doit pas créer de défilement horizontal */
+html body { overflow-x: clip; }
