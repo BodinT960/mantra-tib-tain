@@ -179,3 +179,21 @@ html body footer#pied { color: var(--encre-douce); }
 
 /* Le bandeau pleine largeur ne doit pas créer de défilement horizontal */
 html body { overflow-x: clip; }
+
+/* Pas de vignette : le mantra seul, en grand, sur fond indigo */
+html body .vignette { display: none; }
+html body .corps { padding-top: 0; }
+html body .corps .tib {
+  margin: 0 -20px 14px;
+  padding: 34px 20px 30px;
+  min-height: 150px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  line-height: 1.5;
+  text-align: center;
+  border-bottom: 3px solid var(--or);
+  border-radius: 3px 3px 0 0;
+}
