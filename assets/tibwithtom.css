@@ -197,3 +197,18 @@ html body .corps .tib {
   border-bottom: 3px solid var(--or);
   border-radius: 3px 3px 0 0;
 }
+
+/* Halo lumineux, repris des animations : aura chaude au centre, bords assombris */
+html body .corps .tib {
+  background:
+    radial-gradient(ellipse 58% 72% at 50% 50%, rgba(255, 230, 194, .26) 0%, rgba(255, 230, 194, .10) 38%, rgba(255, 230, 194, 0) 70%),
+    radial-gradient(ellipse 90% 85% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(5, 6, 15, .45) 100%),
+    var(--indigo);
+}
+/* Éclat de chaque syllabe dans sa propre couleur (le ཧཱུྃ noir garde son halo crème) */
+html body .corps .tib span {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 55%, transparent)) drop-shadow(0 0 16px color-mix(in srgb, currentColor 35%, transparent));
+}
+html body .corps .tib span[style*="#070707"], html body .corps .tib span[style*="#000"] {
+  filter: drop-shadow(0 0 3px rgba(255, 230, 194, .95)) drop-shadow(0 0 12px rgba(255, 230, 194, .55));
+}
